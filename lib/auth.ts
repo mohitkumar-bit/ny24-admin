@@ -1,5 +1,5 @@
-const TOKEN_KEY = "ny24_admin_token";
-const ADMIN_KEY = "ny24_admin_user";
+const TOKEN_KEY = "gigseva_admin_token";
+const ADMIN_KEY = "gigseva_admin_user";
 
 export type AdminUser = {
   id?: string;

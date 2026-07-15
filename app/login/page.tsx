@@ -9,7 +9,7 @@ import BrandIcon from "@/components/BrandIcon";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@ny24.com");
+  const [email, setEmail] = useState("admin@gigseva.com");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -44,7 +44,7 @@ export default function LoginPage() {
         <div className="flex items-center gap-3">
           <BrandIcon size="md" variant="light" />
           <div>
-            <p className="text-xl font-bold">NY24</p>
+            <p className="text-xl font-bold">gigSEVA</p>
             <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">
               Admin Panel
             </p>
@@ -58,7 +58,7 @@ export default function LoginPage() {
             Monitor users, workers, jobs, and verifications from one clean dashboard.
           </p>
         </div>
-        <p className="text-sm text-blue-200">© NY24 Platform</p>
+        <p className="text-sm text-blue-200">© gigSEVA Platform</p>
       </div>
 
       <div className="flex flex-1 items-center justify-center px-6">
@@ -67,7 +67,7 @@ export default function LoginPage() {
             <div className="flex items-center gap-3">
               <BrandIcon size="sm" />
               <div>
-                <p className="font-bold text-slate-900">NY24</p>
+                <p className="font-bold text-slate-900">gigSEVA</p>
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-600">
                   Admin Panel
                 </p>

@@ -13,8 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NY24 Admin",
-  description: "NY24 platform administration panel",
+  title: "gigSEVA Admin",
+  description: "gigSEVA platform administration panel",
+  icons: {
+    icon: "/gigseva-logo.png",
+  },
 };
 
 export default function RootLayout({

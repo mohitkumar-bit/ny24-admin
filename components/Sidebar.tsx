@@ -56,7 +56,7 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
         <BrandIcon size="sm" />
         {!collapsed && (
           <div>
-            <p className="text-base font-bold text-slate-900">NY24</p>
+            <p className="text-base font-bold text-slate-900">gigSEVA</p>
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-blue-600">
               Admin Panel
             </p>
