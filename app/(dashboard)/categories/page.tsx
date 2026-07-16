@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { FileText, FolderTree, Tag } from "lucide-react";
+import { FileText, FolderTree } from "lucide-react";
 import { api } from "@/lib/api";
 import { buildQuery } from "@/lib/buildQuery";
 import { getToken } from "@/lib/auth";
@@ -10,7 +10,9 @@ import PageHeader from "@/components/PageHeader";
 import Modal from "@/components/Modal";
 import FilterBar from "@/components/FilterBar";
 import EmptyState from "@/components/EmptyState";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { ActionButtons, ErrorBanner, IconCell, PrimaryButton, TableSerialNo, TableWrapper } from "@/components/ui";
+import { CATEGORY_ICON_OPTIONS, DEFAULT_CATEGORY_ICON } from "@/lib/categoryIcons";
 
 type Category = {
   _id: string;
@@ -19,7 +21,13 @@ type Category = {
   description?: string;
 };
 
-const emptyForm = { name: "", icon: "", description: "" };
+type CategoryForm = {
+  name: string;
+  icon: string;
+  description: string;
+};
+
+const emptyForm: CategoryForm = { name: "", icon: DEFAULT_CATEGORY_ICON, description: "" };
 
 export default function CategoriesPage() {
   const [filtered, setFiltered] = useState<Category[]>([]);
@@ -27,7 +35,7 @@ export default function CategoriesPage() {
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Category | null>(null);
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState<CategoryForm>(emptyForm);
   const [error, setError] = useState("");
 
   const debouncedSearch = useDebouncedValue(search);
@@ -140,9 +148,12 @@ export default function CategoriesPage() {
                     <IconCell icon={FolderTree} tone="blue">{category.name}</IconCell>
                   </td>
                   <td>
-                    <IconCell icon={Tag} tone="violet">
-                      <span className="font-mono text-xs">{category.icon}</span>
-                    </IconCell>
+                    <span
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-600"
+                      title={category.icon}
+                    >
+                      <CategoryIcon name={category.icon} size={20} />
+                    </span>
                   </td>
                   <td className="text-slate-600">
                     <IconCell icon={FileText} tone="slate">{category.description || "—"}</IconCell>
@@ -160,7 +171,29 @@ export default function CategoriesPage() {
       <Modal open={modalOpen} title={editing ? "Edit Category" : "Add Category"} onClose={() => setModalOpen(false)}>
         <form onSubmit={handleSubmit} className="space-y-3">
           <input className="input-field" placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-          <input className="input-field" placeholder="Icon (e.g. flash-outline)" value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} required />
+          <div className="space-y-2">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Icon
+            </label>
+            <div className="grid max-h-52 grid-cols-5 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
+              {CATEGORY_ICON_OPTIONS.map((icon) => (
+                <button
+                  key={icon}
+                  type="button"
+                  title={icon}
+                  aria-label={icon}
+                  className={`flex h-11 w-full items-center justify-center rounded-xl border transition ${
+                    form.icon === icon
+                      ? "border-blue-500 bg-blue-50 text-blue-600 ring-2 ring-blue-100"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                  }`}
+                  onClick={() => setForm({ ...form, icon })}
+                >
+                  <CategoryIcon name={icon} size={22} />
+                </button>
+              ))}
+            </div>
+          </div>
           <textarea className="input-field" placeholder="Description" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
           <button type="submit" className="btn-primary w-full rounded-xl py-2.5">Save</button>
         </form>
