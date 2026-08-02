@@ -18,6 +18,10 @@ export const CATEGORY_ICON_OPTIONS = [
   "flash-outline",
   "bulb-outline",
   "power-outline",
+  "cube-outline",
+  "battery-charging-outline",
+  "grid-outline",
+  "layers-outline",
 
   // Home services
   "home-outline",
@@ -26,6 +30,8 @@ export const CATEGORY_ICON_OPTIONS = [
   "trash-outline",
   "bed-outline",
   "umbrella-outline",
+  "snow-outline",
+  "thermometer-outline",
 
   // Beauty & personal care
   "cut-outline",
@@ -34,6 +40,7 @@ export const CATEGORY_ICON_OPTIONS = [
   "body-outline",
   "fitness-outline",
   "barbell-outline",
+  "happy-outline",
 
   // Design & creative
   "color-palette-outline",
@@ -45,6 +52,8 @@ export const CATEGORY_ICON_OPTIONS = [
   "musical-notes-outline",
   "megaphone-outline",
   "flower-outline",
+  "diamond-outline",
+  "color-wand-outline",
 
   // Food & hospitality
   "restaurant-outline",
@@ -63,6 +72,8 @@ export const CATEGORY_ICON_OPTIONS = [
   "boat-outline",
   "cart-outline",
   "bag-outline",
+  "speedometer-outline",
+  "trail-sign-outline",
 
   // Tech & digital
   "laptop-outline",
@@ -73,6 +84,7 @@ export const CATEGORY_ICON_OPTIONS = [
   "code-slash-outline",
   "server-outline",
   "cloud-outline",
+  "eye-outline",
 
   // Education & professional
   "book-outline",
@@ -86,7 +98,6 @@ export const CATEGORY_ICON_OPTIONS = [
   "medkit-outline",
   "pulse-outline",
   "shield-checkmark-outline",
-  "thermometer-outline",
 
   // Retail & sales
   "storefront-outline",
