@@ -98,12 +98,19 @@ export const CATEGORY_ICON_OPTIONS = [
   "medkit-outline",
   "pulse-outline",
   "shield-checkmark-outline",
+  "medical-outline",
+  "bandage-outline",
+  "flask-outline",
 
   // Retail & sales
   "storefront-outline",
   "pricetag-outline",
   "gift-outline",
   "ticket-outline",
+  "wallet-outline",
+  "card-outline",
+  "cash-outline",
+  "receipt-outline",
 
   // People & pets
   "person-outline",
@@ -112,6 +119,9 @@ export const CATEGORY_ICON_OPTIONS = [
   "woman-outline",
   "paw-outline",
   "hand-left-outline",
+  "people-circle-outline",
+  "person-add-outline",
+  "id-card-outline",
 
   // Sports & events
   "trophy-outline",
@@ -119,6 +129,74 @@ export const CATEGORY_ICON_OPTIONS = [
   "football-outline",
   "basketball-outline",
   "star-outline",
+  "tennisball-outline",
+  "baseball-outline",
+  "golf-outline",
+  "game-controller-outline",
+  "dice-outline",
+
+  // Media & entertainment
+  "film-outline",
+  "tv-outline",
+  "aperture-outline",
+
+  // Food extras
+  "nutrition-outline",
+  "ice-cream-outline",
+  "fish-outline",
+  "flame-outline",
+
+  // Security & scanning
+  "lock-closed-outline",
+  "scan-outline",
+  "qr-code-outline",
+  "barcode-outline",
+
+  // Nature & weather
+  "sunny-outline",
+  "moon-outline",
+  "rainy-outline",
+  "bonfire-outline",
+  "planet-outline",
+  "earth-outline",
+
+  // Time & tools
+  "watch-outline",
+  "alarm-outline",
+  "stopwatch-outline",
+  "hourglass-outline",
+  "flashlight-outline",
+  "cog-outline",
+  "options-outline",
+  "funnel-outline",
+  "search-outline",
+  "pencil-outline",
+  "create-outline",
+  "folder-outline",
+  "archive-outline",
+  "attach-outline",
+  "download-outline",
+  "cloud-upload-outline",
+  "share-social-outline",
+  "ribbon-outline",
+  "balloon-outline",
+  "extension-puzzle-outline",
+  "walk-outline",
+  "footsteps-outline",
+  "subway-outline",
+  "car-sport-outline",
+  "compass-outline",
+  "pin-outline",
+  "location-outline",
+  "flag-outline",
+  "mail-outline",
+  "chatbubbles-outline",
+  "notifications-outline",
+  "rocket-outline",
+  "pie-chart-outline",
+  "bluetooth-outline",
+  "cellular-outline",
+  "magnet-outline",
 
   // Other services
   "leaf-outline",
