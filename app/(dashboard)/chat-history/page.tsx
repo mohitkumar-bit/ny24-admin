@@ -37,6 +37,7 @@ function previewText(conversation: ConversationListItem) {
   if (lastMessage.messageType === "image") return "Image message";
   if (lastMessage.messageType === "audio") return "Voice message";
   if (lastMessage.messageType === "call_request") return "Call request";
+  if (lastMessage.messageType === "location") return "Shared location";
 
   return lastMessage.text || "Message";
 }

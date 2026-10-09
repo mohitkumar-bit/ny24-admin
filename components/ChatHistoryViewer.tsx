@@ -1,6 +1,6 @@
 "use client";
 
-import { Mic, Phone, ImageIcon } from "lucide-react";
+import { Mic, Phone, ImageIcon, MapPin } from "lucide-react";
 
 export type ChatParticipant = {
   id: string;
@@ -11,9 +11,10 @@ export type ChatParticipant = {
 export type ChatMessage = {
   id: string;
   text: string;
-  messageType: "text" | "call_request" | "image" | "audio";
+  messageType: "text" | "call_request" | "image" | "audio" | "location";
   mediaUrl?: string;
   mediaDuration?: number;
+  location?: { lat: number; lng: number; address?: string };
   callRequestStatus?: "pending" | "accepted" | "declined";
   createdAt: string;
   sender?: ChatParticipant | null;
@@ -51,6 +52,21 @@ function MessageContent({ message }: { message: ChatMessage }) {
         </div>
         <audio controls src={message.mediaUrl} className="w-full max-w-sm" />
       </div>
+    );
+  }
+
+  if (message.messageType === "location" && message.location) {
+    const { lat, lng, address } = message.location;
+    return (
+      <a
+        href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-2 inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm text-slate-600 hover:text-orange-600"
+      >
+        <MapPin className="h-4 w-4" />
+        {address || `${lat.toFixed(5)}, ${lng.toFixed(5)}`}
+      </a>
     );
   }
 
