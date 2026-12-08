@@ -1,4 +1,4 @@
-import { Check, LucideIcon, Pencil, Trash2, XCircle } from "lucide-react";
+import { Ban, Check, LucideIcon, Pencil, Trash2, XCircle } from "lucide-react";
 
 type Props = {
   children: React.ReactNode;
@@ -66,9 +66,13 @@ export function rowSerial(page: number, limit: number, index: number) {
 export function ActionButtons({
   onEdit,
   onDelete,
+  onBlock,
+  isBlocked,
 }: {
   onEdit: () => void;
   onDelete: () => void;
+  onBlock?: () => void;
+  isBlocked?: boolean;
 }) {
   return (
     <div className="flex items-center gap-1.5">
@@ -80,6 +84,20 @@ export function ActionButtons({
       >
         <Pencil className="h-3.5 w-3.5 transition group-hover:scale-110" />
       </button>
+      {onBlock ? (
+        <button
+          type="button"
+          onClick={onBlock}
+          title={isBlocked ? "Unblock" : "Block"}
+          className={`group flex h-8 w-8 items-center justify-center rounded-lg border transition hover:shadow-sm ${
+            isBlocked
+              ? "border-emerald-100 bg-emerald-50 text-emerald-600 hover:border-emerald-200 hover:bg-emerald-100"
+              : "border-amber-100 bg-amber-50 text-amber-600 hover:border-amber-200 hover:bg-amber-100"
+          }`}
+        >
+          <Ban className="h-3.5 w-3.5 transition group-hover:scale-110" />
+        </button>
+      ) : null}
       <button
         type="button"
         onClick={onDelete}

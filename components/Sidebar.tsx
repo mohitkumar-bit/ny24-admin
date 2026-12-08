@@ -66,7 +66,9 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3">
         {links.map((link) => {
-          const active = pathname === link.href;
+          const active =
+            pathname === link.href ||
+            (link.href !== "/dashboard" && pathname.startsWith(`${link.href}/`));
           const Icon = link.icon;
           return (
             <Link
