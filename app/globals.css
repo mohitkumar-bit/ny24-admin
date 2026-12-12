@@ -208,3 +208,73 @@ body {
 .recharts-tooltip-item {
   color: #0f172a !important;
 }
+
+
+/* Verifications: fit columns without horizontal scroll */
+.verifications-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.verifications-table th,
+.verifications-table td {
+  padding: 0.45rem 0.5rem;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.verifications-table th:nth-child(1),
+.verifications-table td:nth-child(1) {
+  width: 2.5rem;
+}
+
+.verifications-table th:nth-child(2),
+.verifications-table td:nth-child(2) {
+  width: 16%;
+}
+
+.verifications-table th:nth-child(3),
+.verifications-table td:nth-child(3) {
+  width: 24%;
+}
+
+.verifications-table td:nth-child(3) .cell-clip {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-all;
+}
+
+.verifications-table th:nth-child(4),
+.verifications-table td:nth-child(4) {
+  width: 12%;
+}
+
+.verifications-table th:nth-child(5),
+.verifications-table td:nth-child(5) {
+  width: 9.5rem;
+  max-width: 9.5rem;
+}
+
+.verifications-table th:nth-child(6),
+.verifications-table td:nth-child(6) {
+  width: 5.5rem;
+}
+
+.verifications-table th:nth-child(7),
+.verifications-table td:nth-child(7) {
+  width: 9rem;
+  text-align: left;
+}
+
+.verifications-table td:nth-child(5) > div {
+  max-width: 9.5rem;
+}
+
+.verifications-table .cell-clip {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

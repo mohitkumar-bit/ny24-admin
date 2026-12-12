@@ -50,11 +50,11 @@ export function IconCell({
   };
 
   return (
-    <div className="flex items-center gap-2.5">
-      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tones[tone]}`}>
-        <Icon className="h-4 w-4" strokeWidth={1.75} />
+    <div className="flex min-w-0 items-center gap-1.5">
+      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${tones[tone]}`}>
+        <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
       </span>
-      <span className="min-w-0 truncate">{children}</span>
+      <span className="min-w-0 flex-1 overflow-hidden">{children}</span>
     </div>
   );
 }
@@ -122,16 +122,16 @@ export function VerificationActions({
   disabled?: boolean;
 }) {
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex flex-nowrap items-center gap-1">
       <button
         type="button"
         onClick={onApprove}
         disabled={approveDisabled || disabled}
         title="Approve verification"
-        className="group inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-gradient-to-b from-emerald-50 to-white px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm transition hover:border-emerald-300 hover:from-emerald-100 hover:to-emerald-50 hover:shadow disabled:cursor-not-allowed disabled:opacity-40"
+        className="group inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-gradient-to-b from-emerald-50 to-white px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 shadow-sm transition hover:border-emerald-300 hover:from-emerald-100 hover:to-emerald-50 hover:shadow disabled:cursor-not-allowed disabled:opacity-40"
       >
-        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-100 text-emerald-600 transition group-hover:scale-105 group-disabled:scale-100">
-          <Check className="h-3 w-3" strokeWidth={2.5} />
+        <span className="flex h-4 w-4 items-center justify-center rounded-md bg-emerald-100 text-emerald-600 transition group-hover:scale-105 group-disabled:scale-100">
+          <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
         </span>
         Approve
       </button>
@@ -140,10 +140,10 @@ export function VerificationActions({
         onClick={onReject}
         disabled={disabled}
         title="Reject verification"
-        className="group inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-gradient-to-b from-red-50 to-white px-3 py-1.5 text-xs font-semibold text-red-600 shadow-sm transition hover:border-red-300 hover:from-red-100 hover:to-red-50 hover:shadow disabled:cursor-not-allowed disabled:opacity-40"
+        className="group inline-flex items-center gap-1 rounded-lg border border-red-200 bg-gradient-to-b from-red-50 to-white px-1.5 py-0.5 text-[11px] font-semibold text-red-600 shadow-sm transition hover:border-red-300 hover:from-red-100 hover:to-red-50 hover:shadow disabled:cursor-not-allowed disabled:opacity-40"
       >
-        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-red-100 text-red-500 transition group-hover:scale-105 group-disabled:scale-100">
-          <XCircle className="h-3 w-3" strokeWidth={2.5} />
+        <span className="flex h-4 w-4 items-center justify-center rounded-md bg-red-100 text-red-500 transition group-hover:scale-105 group-disabled:scale-100">
+          <XCircle className="h-2.5 w-2.5" strokeWidth={2.5} />
         </span>
         Reject
       </button>
